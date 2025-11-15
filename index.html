@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CLinica Dental Smile</title>
+    <link rel="stylesheet" type="text/css" href="/css/estilos.css">   
+</head>
+<body>
+    <header>
+        <div>
+            <img src="/Logotipo/Logo.png">           
+        </div>
+    </header>
+    <main>
+        <div class="formulario">
+            <form id="form">
+                <fieldset>
+                    <legend class="titulo">Solicitar cita</legend>
+                    <label for="date">Fecha: </label>
+                    <input id="date" type="date" name="cita">
+                </fieldset>
+               
+                <fieldset>
+                    <legend class="titulo">Datos personales</legend>
+                    <label for="name">Nombre:</label>
+                    <input id="name" type="text" name="nombre">
+                    <label for="surname">Apellidos: </label>
+                    <input id="surname" type="text" name="apellidos"><br> 
+                    <label for="documento">DNI: </label>
+                    <input id="documento" type="text" maxlength="9" pattern="\d{8}[A-Za-z]" name="dni">
+                    <label for="identificador">ID: </label>
+                    <input id="identificador" type="number" name="id"><br>
+                    <label for="nacimiento">Fecha de nacimiento: </label>
+                    <input id="nacimiento" type="date" name="birthday">
+                </fieldset>
+
+                <fieldset>
+                    <legend class="titulo">Observaciones</legend>                  
+                    <textarea id="comentarios" placeholder="Escribi aquí tus comentarios" name="observaciones" rows="4" cols="40"></textarea>
+                </fieldset>
+            </form>
+            <div>
+                <input id="guardar" type="button" value="Guardar">
+            </div>
+        </div>
+        <div>
+            <table id="tabla">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Apellidos</th>
+                        <th>DNI</th>
+                        <th>Fecha cita</th>
+                        <th>Fecha nacimiento</th>
+                        <th>Observaciones</th>  
+                        <th id="ocultar">Botones</th>                       
+                    </tr>  
+                </thead>
+                <tbody id="body">
+
+                </tbody>           
+            </table>
+        </div>  
+    </main>
+    <footer>
+        
+    </footer>    
+    <!--Colocamos los script al final justo antes del cierre del body para que carge el html 1º y luego el js-->
+    <script src="js/validar_formulario.js"></script> <!--Validar formulario-->
+    <script src="js/crud.js"></script> <!--crear, leer, actualizar y borrar-->
+    
+   
+</body>
+</html>
+

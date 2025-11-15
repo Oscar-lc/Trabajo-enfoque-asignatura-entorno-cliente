@@ -1,0 +1,82 @@
+/* Estilos para el logo*/
+img {
+    width: 13%;
+    height: auto;    
+}
+
+body{
+    margin-left: 18%;
+    margin-right: 18%;
+    background-color: rgb(173, 216, 230);  /*Color de fondo*/
+    font-family:Verdana, Geneva, Tahoma, sans-serif;
+}
+
+/*Formulario*/
+.formulario{
+    width: 40%;
+    height: auto;    
+    margin: auto;
+    padding: 1%;
+}
+
+fieldset{
+    border-color: rgb(77, 152, 175);
+}
+
+.titulo{
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 20px;
+    font-weight: bold;   
+}
+
+input{
+    padding: 1%;
+    margin: 1%;
+    font-size: 16px;
+}
+
+#comentarios{
+    width: 100%;
+    font-size: 16px;
+}
+
+#documento{margin-left: 6%;}
+
+#identificador{margin-left: 9.7%;}
+
+/*Tabla*/
+table, tr, td{
+    margin: auto;
+    width: 80%;
+    height: auto;
+    border: 2px solid  rgb(77, 152, 175);
+    margin-top: 6%;    
+}
+
+th{
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 20px;  
+    text-align: center;
+}
+
+td {
+    width: 2%;
+    padding: 0.4%;
+    position: static;
+}
+
+tr{   
+    font-size: 16px;   
+    text-align: center;
+}
+
+/*Botones*/
+#guardar{    
+    width: 16%;
+    margin-left: 84%;
+    font-weight: bold;
+}
+
+#ocultar{
+    visibility: hidden;
+}
