@@ -105,9 +105,19 @@
     function validarID(){
         if(id.value == ""){
             alert("El campo id no puede quedar vacío");
-            id,focus();
+            id.focus();
             return false;
         }
+        // capturamos las citas del localStorage
+        let clientesActualizados = JSON.parse(localStorage.getItem("citas")) || [];
+         
+        // Si el id elegido en el formulario coincide con otro id de alguna cita ya guardada
+        // en la tabla sale mensaje indicanco que ese id no se puede elegir
+        if(clientesActualizados.some(c => c.id == id.value)){
+            alert("El id no puede coincidir con el de otro cliente");
+            id.focus;
+            return false;
+        } // some() método de arrays que verifica si al menos un elemento cumple la condición
 
         return true;
 

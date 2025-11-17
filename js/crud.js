@@ -44,6 +44,12 @@ botonGuardar.addEventListener("click", function() {
     // En localStorage guardamos en String lo que haya en el array de objetos clientes
     // Sino no existe la clave "citas" la crea en este momento
 
+    // Ordenar por ID
+    clientes.sort((a, b) => Number(a.id) - Number(b.id));
+
+    // Guardar en localStorage
+    localStorage.setItem("citas", JSON.stringify(clientes));
+
     // Limpiar formulario
     document.querySelector("form").reset();
 
@@ -62,7 +68,7 @@ function mostrarTabla() {
         const fila = document.createElement("tr"); // Creamos la fila y etiqueta de cierre </tr> de forma automatica
 
         fila.insertCell(0).textContent = cliente.id; // inserCell() crea celda automaticamente
-        fila.insertCell(1).textContent = cliente.nombre; // textContert iserta texto literal no interpreta etiquetas HTML
+        fila.insertCell(1).textContent = cliente.nombre; // textContert inserta texto literal no interpreta etiquetas HTML
         fila.insertCell(2).textContent = cliente.apellidos;
         fila.insertCell(3).textContent = cliente.dni;
         fila.insertCell(4).textContent = cliente.fecha_cita;
@@ -86,7 +92,8 @@ function mostrarTabla() {
         celdaBotones.appendChild(botonEditar); // Agregamos a la celda el botón Editar
         celdaBotones.appendChild(botonEliminar);  // Agregamos a la celda el botón Eliminar
         fila.appendChild(celdaBotones); // Agregamos a la fila la celda de los botones
-        tbody.appendChild(fila); // Añandimos la fila a la tabla
+        tbody.appendChild(fila); // Añandimos la fila a la tabla   
+        
 
         // --------------------- EVENTO BORRAR ---------------------
         botonEliminar.addEventListener("click", function() {
@@ -103,7 +110,7 @@ function mostrarTabla() {
                al botón (cliente.id).
                Todo cliente cuyo id sea distinto se mantiene.
                Solo se elimina el cliente que coincide exactamente.
-            */
+            */            
         });
 
         // --------------------- EVENTO EDITAR ---------------------
@@ -117,10 +124,10 @@ function mostrarTabla() {
             fecha_nacimiento.value = cliente.fecha_nacimiento;
             observaciones.value = cliente.observaciones;
 
-            // Eliminar temporalmente del localStorage para no duplicar al guardar
+           // Eliminar temporalmente del localStorage para no duplicar al guardar
             let clientesActualizados = JSON.parse(localStorage.getItem("citas")) || [];
             clientesActualizados = clientesActualizados.filter(c => c.id !== cliente.id);
-            localStorage.setItem("citas", JSON.stringify(clientesActualizados));
+            localStorage.setItem("citas", JSON.stringify(clientesActualizados));            
 
             mostrarTabla();
         });
